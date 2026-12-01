@@ -209,3 +209,6 @@ img{max-width:100%;display:block}
   .carousel{padding:0 16px}
   .svc{flex-basis:270px}
 }
+
+.hint{text-transform:none;letter-spacing:0;font-size:12px;opacity:.8}
+.fl>span b{color:var(--butter)}

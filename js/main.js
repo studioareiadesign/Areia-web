@@ -130,10 +130,13 @@
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      setErr(nameF, "error-name", ""); setErr(phoneF, "error-phone", ""); setErr(null, "error-consent", ""); setStatus("");
+      setErr(nameF, "error-name", ""); setErr(phoneF, "error-phone", ""); setErr(bizF, "error-business", ""); setErr(null, "error-needs", ""); setErr(null, "error-budget", ""); setErr(null, "error-consent", ""); setStatus("");
       let ok = true;
       if (!nameF.value.trim()) { setErr(nameF, "error-name", "Cuéntanos tu nombre."); ok = false; }
       if (phoneF.value.replace(/\D/g, "").length < 7) { setErr(phoneF, "error-phone", "Escribe un WhatsApp válido."); ok = false; }
+      if (!bizF.value.trim()) { setErr(bizF, "error-business", "Cuéntanos de tu negocio o tu Instagram."); ok = false; }
+      if (needs.size === 0) { setErr(null, "error-needs", "Elige al menos un servicio."); ok = false; }
+      if (!budget) { setErr(null, "error-budget", "Elige un rango de presupuesto."); ok = false; }
       if (!consent.checked) { setErr(null, "error-consent", "Necesitamos tu aceptación para continuar."); ok = false; }
       if (!ok) return;
 
