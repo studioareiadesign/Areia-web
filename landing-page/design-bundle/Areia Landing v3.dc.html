@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&amp;family=Playfair+Display:ital,wght@1,500;1,600&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #E4E2DD; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes floatDiag { 0%,100% { transform: rotate(-24deg) translate(0,0); } 50% { transform: rotate(-21deg) translate(-6px,-10px); } }
+@keyframes sweep { 0% { transform: translateX(-120%) skewX(-20deg); } 60%,100% { transform: translateX(300%) skewX(-20deg); } }
+@keyframes glowDrift { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(4%,-5%) scale(1.1); } }
+a { color: #6d0000; text-decoration: none; }
+a:hover { color: #4d0000; }
+input { font-family: 'Inter', sans-serif; }
+input::placeholder { color: rgba(26,26,26,.4); }
+</style>
+</helmet>
+<div style="font-family:'Inter',sans-serif; color:#1A1A1A; background:#E4E2DD; overflow-x:hidden; width:100%;">
+
+  <header style="position:sticky; top:0; z-index:50; background:rgba(228,226,221,.82); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid rgba(109,0,0,.1);">
+    <div style="max-width:1240px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px clamp(20px,4vw,48px);">
+      <img src="areia-logo-bordeaux.svg" alt="Areia Design Studio" style="height:52px; width:auto; display:block;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="display:inline-flex; align-items:center; white-space:nowrap; font-family:'Archivo',sans-serif; font-weight:700; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#6d0000; border:1px solid rgba(109,0,0,.3); padding:9px 16px; border-radius:999px;">Panamá</span>
+        <a href="#contacto" style="display:inline-flex; align-items:center; white-space:nowrap; flex-shrink:0; font-family:'Archivo',sans-serif; font-weight:700; font-size:13px; letter-spacing:.04em; text-transform:uppercase; color:#E4E2DD; background:#6d0000; padding:12px 24px; border-radius:999px; transition:transform .25s ease, box-shadow .25s ease;" style-hover="transform:scale(1.05); box-shadow:0 8px 20px rgba(109,0,0,.25); color:#E4E2DD;">Quiero mi landing page</a>
+      </div>
+    </div>
+  </header>
+
+  <section data-screen-label="Hero" style="position:relative; padding:clamp(48px,7vw,96px) clamp(20px,4vw,48px) clamp(64px,8vw,112px);">
+    <div style="position:absolute; inset:0; overflow:hidden; pointer-events:none;">
+      <div style="position:absolute; width:60%; height:80%; right:-10%; top:0; background:radial-gradient(closest-side, rgba(109,0,0,.08), transparent); animation:glowDrift 22s ease-in-out infinite;"></div>
+    </div>
+    <div style="position:relative; max-width:1240px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); gap:clamp(40px,6vw,80px); align-items:center;">
+      <div style="display:flex; flex-direction:column; gap:26px; animation:fadeUp .9s ease-out both;">
+        <span style="font-family:'Archivo',sans-serif; font-weight:700; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:#6d0000;">Areia Design Studio · Panamá</span>
+        <div style="display:grid;">
+          <h1 style="grid-area:1/1; font-family:'Archivo',sans-serif; font-weight:900; font-size:clamp(44px,6.4vw,88px); line-height:1; letter-spacing:-.035em; margin:0; text-wrap:balance; opacity:{{ slideOpacity.headline }}; transition:opacity .8s ease;">Tu oferta merece <span style="font-family:'Playfair Display',serif; font-style:italic; font-weight:600; letter-spacing:-.01em; color:#6d0000;">más</span> que un link en la bio.</h1>
+          <p style="grid-area:1/1; align-self:center; font-family:'Playfair Display',serif; font-style:italic; font-weight:500; font-size:clamp(28px,3.4vw,46px); line-height:1.2; margin:0; text-wrap:balance; color:#6d0000; opacity:{{ slideOpacity.subheadline }}; transition:opacity .8s ease;">Diseñamos landing pages que convierten visitantes en oportunidades reales</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <sc-for list="{{ dots }}" as="dot" hint-placeholder-count="2">
+            <span onClick="{{ dot.onClick }}" style="width:{{ dot.width }}; height:7px; border-radius:999px; background:{{ dot.bg }}; cursor:pointer; transition:width .3s ease, background .3s ease;"></span>
+          </sc-for>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
+          <a href="#contacto" style="display:inline-flex; align-items:center; white-space:nowrap; font-family:'Archivo',sans-serif; font-weight:800; font-size:16px; letter-spacing:-.01em; color:#E4E2DD; background:#6d0000; padding:18px 38px; border-radius:999px; box-shadow:0 14px 30px -12px rgba(109,0,0,.5); transition:transform .3s ease;" style-hover="transform:scale(1.05); color:#E4E2DD;">Quiero mi landing page</a>
+        </div>
+        <p style="font-family:'Archivo',sans-serif; font-weight:500; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:rgba(26,26,26,.6); margin:0;">Entrega en 7 días · Desde $150 · Diseño 100% personalizado</p>
+      </div>
+      <div style="position:relative; display:flex; justify-content:center;">
+        <div style="position:relative; width:min(100%,440px); aspect-ratio:1/1.3; animation:floatY 9s ease-in-out infinite;">
+          <div style="position:absolute; inset:0; border-radius:999px; overflow:hidden; box-shadow:0 50px 70px -30px rgba(109,0,0,.45);">
+            <img src="uploads/Hero-landing.png" alt="" style="width:100%; height:100%; object-fit:cover; object-position:78% center; display:block;">
+            <div style="position:absolute; top:0; bottom:0; width:40%; background:linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent); animation:sweep 7s ease-in-out infinite;"></div>
+          </div>
+          <span style="position:absolute; left:-6%; bottom:12%; display:inline-flex; align-items:center; white-space:nowrap; font-family:'Archivo',sans-serif; font-weight:800; font-size:14px; letter-spacing:-.01em; color:#6d0000; background:rgba(228,226,221,.6); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.6); padding:14px 22px; border-radius:999px; box-shadow:0 12px 30px -10px rgba(0,0,0,.25);">7 días · Desde $150</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Problema" style="padding:0 clamp(20px,4vw,48px) clamp(64px,9vw,120px);">
+    <div style="max-width:1240px; margin:0 auto; background:#F7F5F1; border-radius:36px; padding:clamp(20px,3vw,28px); display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr)); gap:clamp(24px,4vw,48px); align-items:stretch; box-shadow:0 30px 60px -40px rgba(109,0,0,.25);">
+      <div style="display:flex; flex-direction:column; justify-content:center; gap:22px; padding:clamp(12px,3vw,40px);">
+        <h2 style="font-family:'Archivo',sans-serif; font-weight:900; font-size:clamp(32px,4vw,52px); letter-spacing:-.035em; line-height:1; margin:0; color:#6d0000;">¿Te suena familiar?</h2>
+        <div style="display:flex; flex-direction:column;">
+          <sc-for list="{{ agitacionItems }}" as="item" hint-placeholder-count="4">
+            <div style="display:flex; gap:14px; align-items:baseline; padding:14px 0; border-top:1px solid rgba(109,0,0,.12);">
+              <span style="font-family:'Playfair Display',serif; font-style:italic; font-size:17px; color:#6d0000; flex-shrink:0;">{{ item.n }}</span>
+              <p style="font-size:16px; line-height:1.5; margin:0;">{{ item.text }}</p>
+            </div>
+          </sc-for>
+        </div>
+        <p style="font-family:'Playfair Display',serif; font-style:italic; font-weight:600; font-size:clamp(20px,2.2vw,24px); line-height:1.35; margin:0; color:#6d0000; text-wrap:pretty;">No es que tu oferta sea mala. Es que no tiene un lugar diseñado para convertir.</p>
+      </div>
+      
+    </div>
+  </section>
+
+  <section data-screen-label="El giro" style="padding:clamp(24px,4vw,48px) clamp(20px,4vw,48px) clamp(72px,10vw,140px);">
+    <div style="max-width:880px; margin:0 auto; display:flex; flex-direction:column; align-items:center; text-align:center; gap:24px;">
+      <h2 style="font-family:'Archivo',sans-serif; font-weight:900; font-size:clamp(36px,5.6vw,72px); line-height:1; letter-spacing:-.04em; margin:0; text-wrap:balance;">No necesitas un sitio web. Necesitas <span style="font-family:'Playfair Display',serif; font-style:italic; letter-spacing:-.01em; color:#6d0000;">UNA página</span> que funcione.</h2>
+      <p style="font-size:clamp(16px,1.6vw,19px); line-height:1.65; color:rgba(26,26,26,.75); margin:0; max-width:680px; text-wrap:pretty;">Un sitio web completo toma semanas, cuesta miles de dólares y muchas veces es más de lo que tu lanzamiento necesita. Una landing page bien diseñada hace el trabajo real: comunica tu oferta con claridad y convierte visitantes en clientes en <strong style="color:#6d0000; font-weight:700; text-decoration:underline; text-underline-offset:3px;">7 días, no en 7 semanas.</strong></p>
+      <p style="font-family:'Playfair Display',serif; font-style:italic; font-weight:600; font-size:clamp(20px,2.2vw,26px); color:#6d0000; margin:0;">Eso es lo que hacemos. Diseño con propósito.</p>
+    </div>
+  </section>
+
+  <section data-screen-label="Qué incluye" style="padding:0 clamp(20px,4vw,48px) clamp(72px,10vw,140px);">
+    <div style="position:relative; max-width:1240px; margin:0 auto; background:#1A1A1A; color:#E4E2DD; border-radius:36px; padding:clamp(32px,5vw,64px); display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:clamp(32px,5vw,64px); overflow:hidden;">
+      <div style="position:absolute; width:50%; height:90%; left:-10%; bottom:-30%; background:radial-gradient(closest-side, rgba(109,0,0,.55), transparent); animation:glowDrift 20s ease-in-out infinite; pointer-events:none;"></div>
+      <div style="position:relative; display:flex; flex-direction:column; justify-content:space-between; gap:28px;">
+        <h2 style="font-family:'Archivo',sans-serif; font-weight:900; font-size:clamp(32px,4.2vw,56px); letter-spacing:-.035em; line-height:1; margin:0; text-wrap:balance;">Todo lo que necesitas. Nada que no necesites.</h2>
+        <div style="display:flex; flex-direction:column; gap:20px; align-items:flex-start;">
+          <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(19px,2vw,23px); line-height:1.4; margin:0; color:#E4E2DD; text-wrap:balance;">El resultado: una página diseñada para convertir visitantes en oportunidades.</p>
+          <span style="font-family:'Archivo',sans-serif; font-weight:900; font-size:clamp(44px,5.6vw,72px); letter-spacing:-.045em; line-height:1;">Desde $150</span>
+          <a href="#contacto" style="display:inline-flex; align-items:center; white-space:nowrap; font-family:'Archivo',sans-serif; font-weight:800; font-size:16px; letter-spacing:-.01em; color:#6d0000; background:#E4E2DD; padding:18px 38px; border-radius:999px; transition:transform .3s ease;" style-hover="transform:scale(1.05); color:#6d0000;">Quiero mi landing page</a>
+        </div>
+      </div>
+      <div style="position:relative; display:flex; flex-direction:column;">
+        <sc-for list="{{ includeItems }}" as="row" hint-placeholder-count="5">
+          <div style="display:flex; flex-direction:column; gap:6px; padding:20px 0; border-top:1px solid rgba(228,226,221,.15);">
+            <span style="font-family:'Archivo',sans-serif; font-weight:800; font-size:18px; letter-spacing:-.01em;">{{ row.q }}</span>
+            <span style="font-size:15px; color:rgba(228,226,221,.7); line-height:1.5;">{{ row.a }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Proceso" style="padding:0 clamp(20px,4vw,48px) clamp(72px,10vw,140px);">
+    <div style="max-width:1240px; margin:0 auto; display:flex; flex-direction:column; align-items:center; text-align:center; gap:40px;">
+      <h2 style="font-family:'Archivo',sans-serif; font-weight:900; font-size:clamp(30px,4.2vw,52px); line-height:1.02; letter-spacing:-.035em; margin:0; max-width:820px; text-wrap:balance;">Trabajamos con un proceso claro, transparente y sin pasos innecesarios</h2>
+      <div style="width:100%; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:16px; text-align:left;">
+        <sc-for list="{{ steps }}" as="step" hint-placeholder-count="4">
+          <div style="display:flex; flex-direction:column; gap:10px; padding:28px; border-radius:28px; background:#F7F5F1; transition:transform .35s ease, box-shadow .35s ease;" style-hover="transform:translateY(-6px); box-shadow:0 24px 40px -24px rgba(109,0,0,.3);">
+            <span style="font-family:'Playfair Display',serif; font-style:italic; font-size:40px; color:#6d0000; line-height:1;">{{ step.n }}</span>
+            <span style="font-family:'Archivo',sans-serif; font-weight:800; font-size:18px; letter-spacing:-.01em;">{{ step.t }}</span>
+            <span style="font-size:15px; line-height:1.5; color:rgba(26,26,26,.7);">{{ step.d }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <p style="font-size:17px; line-height:1.6; max-width:680px; margin:0;">Pagas la mitad al empezar, la mitad cuando estás conforme. Sin sorpresas. <span style="font-family:'Playfair Display',serif; font-style:italic; font-weight:600; color:#6d0000;">7 días hábiles de principio a fin. Sin letra pequeña.</span></p>
+    </div>
+  </section>
+
+  <section data-screen-label="Objeciones" style="padding:0 clamp(20px,4vw,48px) clamp(72px,10vw,140px);">
+    <div style="max-width:880px; margin:0 auto; background:#F7F5F1; border-radius:36px; padding:clamp(28px,5vw,56px);">
+      <span style="display:block; font-family:'Archivo',sans-serif; font-weight:700; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:#6d0000; text-align:center; margin-bottom:20px;">Preguntas frecuentes</span>
+      <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="4">
+        <div style="border-top:1px solid rgba(109,0,0,.14); padding:22px 0;">
+          <div onClick="{{ f.toggle }}" style="display:flex; align-items:center; justify-content:space-between; gap:16px; cursor:pointer;">
+            <span style="font-family:'Archivo',sans-serif; font-weight:800; font-size:clamp(16px,1.8vw,19px); letter-spacing:-.01em;">{{ f.q }}</span>
+            <span style="flex-shrink:0; width:34px; height:34px; border-radius:999px; background:#6d0000; color:#E4E2DD; display:flex; align-items:center; justify-content:center; font-family:'Archivo',sans-serif; font-weight:800; font-size:19px; transition:transform .3s ease; transform:rotate({{ f.iconRotate }});">+</span>
+          </div>
+          <div style="overflow:hidden; max-height:{{ f.maxHeight }}; opacity:{{ f.opacity }}; transition:max-height .4s ease, opacity .4s ease;">
+            <p style="font-size:16px; line-height:1.6; color:rgba(26,26,26,.75); margin:14px 0 0; max-width:680px;">{{ f.a }}</p>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section data-screen-label="Urgencia" style="padding:0 clamp(20px,4vw,48px) clamp(72px,10vw,140px);">
+    <div style="max-width:1240px; margin:0 auto; display:flex; flex-direction:column; align-items:center; text-align:center; gap:22px;">
+      <h2 style="font-family:'Archivo',sans-serif; font-weight:900; font-size:clamp(36px,5.6vw,72px); line-height:1; letter-spacing:-.04em; margin:0; max-width:900px; text-wrap:balance;">Cada día sin una página clara, es un cliente que se va con otro.</h2>
+      <p style="font-size:clamp(16px,1.6vw,19px); line-height:1.65; color:rgba(26,26,26,.75); margin:0; max-width:680px; text-wrap:pretty;">Tu oferta ya existe. Tu producto ya está listo. Lo único que falta es el lugar donde la gente diga que sí. Mientras más esperas para tener eso, más oportunidades dejas sobre la mesa.</p>
+      <p style="font-size:clamp(16px,1.6vw,19px); line-height:1.65; margin:0; max-width:680px;">Trabajamos con <strong style="color:#6d0000; text-decoration:underline; text-underline-offset:3px;">3 proyectos por mes</strong> para poder dar atención real a cada uno. Si este mes hay espacio, es tuyo.</p>
+      <div style="position:relative; width:100%; margin-top:20px; padding-bottom:30px;">
+        <div style="position:relative; width:100%; height:clamp(220px,32vw,420px); border-radius:999px; overflow:hidden; background:#F7F5F1;">
+          <video ref="{{ vidBottom }}" src="areia-bts.mp4" autoPlay="{{ true }}" muted="{{ true }}" playsInline="{{ true }}" preload="auto" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; left: 5px; top: -6px"></video>
+        </div>
+        <div style="position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:center; pointer-events:none;">
+          <a href="#contacto" style="pointer-events:auto; position:relative; overflow:hidden; display:inline-flex; align-items:center; white-space:nowrap; font-family:'Archivo',sans-serif; font-weight:800; font-size:17px; letter-spacing:-.01em; color:#FFFFFF; background:rgba(109,0,0,.55); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,.45); padding:20px 42px; border-radius:999px; box-shadow:0 18px 36px -12px rgba(109,0,0,.5); transition:background .3s ease, transform .3s ease;" style-hover="background:rgba(109,0,0,.85); transform:scale(1.04); color:#FFFFFF;">Quiero mi landing page<span style="position:absolute; top:0; bottom:0; left:0; width:35%; background:linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); animation:sweep 4.5s ease-in-out infinite;"></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" data-screen-label="Contacto" style="padding:0 clamp(20px,4vw,48px) clamp(72px,10vw,140px);">
+    <div style="max-width:1240px; margin:0 auto; background:#F7F5F1; border-radius:36px; padding:clamp(32px,5vw,64px) clamp(24px,5vw,64px) clamp(60px,10vw,140px); display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:clamp(32px,5vw,64px);">
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <h2 style="font-family:'Archivo',sans-serif; font-weight:900; font-size:clamp(32px,4.2vw,54px); letter-spacing:-.035em; line-height:1; margin:0; color:#6d0000; text-wrap:balance;">Tu oferta ya está lista. Ahora dale el lugar que merece.</h2>
+        <p style="font-family:'Playfair Display',serif; font-style:italic; font-weight:600; font-size:clamp(20px,2.2vw,25px); margin:0;">Una página. Un objetivo. Resultados en 7 días.</p>
+        <p style="font-family:'Archivo',sans-serif; font-weight:500; font-size:12px; letter-spacing:.12em; color:rgba(26,26,26,.6); margin:0; text-transform:uppercase;">Sin compromiso · 30 minutos · Te escuchamos primero</p>
+      </div>
+      <sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ handleSubmit }}" style="display:flex; flex-direction:column; gap:12px;">
+          <input type="text" placeholder="Nombre" required="{{ true }}" style="border:1px solid rgba(109,0,0,.2); background:#E4E2DD; padding:17px 24px; border-radius:999px; font-size:15px; color:#1A1A1A; outline:none; transition:border-color .25s ease;" style-focus="border-color:#6d0000;">
+          <input type="tel" placeholder="Teléfono" required="{{ true }}" style="border:1px solid rgba(109,0,0,.2); background:#E4E2DD; padding:17px 24px; border-radius:999px; font-size:15px; color:#1A1A1A; outline:none; transition:border-color .25s ease;" style-focus="border-color:#6d0000;">
+          <input type="text" placeholder="¿Qué quieres lanzar o promocionar?" style="border:1px solid rgba(109,0,0,.2); background:#E4E2DD; padding:17px 24px; border-radius:999px; font-size:15px; color:#1A1A1A; outline:none; transition:border-color .25s ease;" style-focus="border-color:#6d0000;">
+          <button type="submit" style="align-self:flex-start; margin-top:8px; font-family:'Archivo',sans-serif; font-weight:800; font-size:16px; letter-spacing:-.01em; color:#E4E2DD; background:#6d0000; padding:18px 38px; border-radius:999px; border:none; cursor:pointer; transition:transform .3s ease, box-shadow .3s ease;" style-hover="transform:scale(1.05); box-shadow:0 14px 30px -8px rgba(109,0,0,.45);">Agenda tu reunión inicial gratuita</button>
+        </form>
+      </sc-if>
+      <sc-if value="{{ formSubmitted }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex; flex-direction:column; gap:10px; justify-content:center;">
+          <span style="font-family:'Playfair Display',serif; font-style:italic; font-weight:600; font-size:26px; color:#6d0000;">¡Gracias!</span>
+          <p style="font-size:16px; line-height:1.6; color:rgba(26,26,26,.75); margin:0;">Recibimos tu información. Te escribiremos pronto para agendar tu reunión inicial.</p>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+
+  <footer style="position:relative; background:#1A1A1A; color:rgba(228,226,221,.7); padding:clamp(48px,6vw,72px) clamp(20px,4vw,48px);">
+    
+    <div style="max-width:1240px; margin:0 auto; display:flex; flex-direction:column; align-items:center; text-align:center; gap:14px;">
+      <img src="areia-logo-cream.svg" alt="Areia Design Studio" style="height:72px; width:auto;">
+      <span style="font-size:13px; letter-spacing:.08em; text-transform:uppercase;">Panamá</span>
+      <span style="font-size:13px;">© 2026 Areia Design Studio — Diseño con propósito.</span>
+    </div>
+  </footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { openFaq: null, formSubmitted: false, heroSlide: 0 };
+
+  componentDidMount() { this.startTimer(); }
+  componentWillUnmount() { clearInterval(this._heroTimer); }
+
+  // half: 0 = primera mitad, 1 = segunda mitad del video, en loop
+  bindHalf(half) {
+    let current = null;
+    return (el) => {
+      if (!el || el === current) return;
+      current = el;
+      el.muted = true;
+      el.defaultMuted = true;
+      const range = () => {
+        const d = el.duration || 0;
+        return half === 0 ? [0, d / 2] : [d / 2, d - 0.05];
+      };
+      const start = () => {
+        el.currentTime = range()[0];
+        const p = el.play();
+        if (p && p.catch) p.catch(() => {});
+      };
+      let started = false;
+      const once = () => { if (!started && el.duration) { started = true; start(); } };
+      ['loadedmetadata', 'durationchange', 'canplay'].forEach((ev) => el.addEventListener(ev, once));
+      const p0 = el.play(); if (p0 && p0.catch) p0.catch(() => {});
+      el.addEventListener('timeupdate', () => {
+        const [a, b] = range();
+        if (el.currentTime >= b || el.currentTime < a - 0.25) el.currentTime = a;
+      });
+      el.addEventListener('ended', start);
+      if (el.readyState >= 1) once();
+    };
+  }
+  vidTop = this.bindHalf(0);
+  vidBottom = this.bindHalf(1);
+
+  startTimer() {
+    clearInterval(this._heroTimer);
+    this._heroTimer = setInterval(() => this.setState((s) => ({ heroSlide: s.heroSlide === 0 ? 1 : 0 })), 4500);
+  }
+
+  goToHeroSlide = (i) => { this.setState({ heroSlide: i }); this.startTimer(); };
+  toggleFaq = (i) => this.setState((s) => ({ openFaq: s.openFaq === i ? null : i }));
+  handleSubmit = (e) => { e.preventDefault(); this.setState({ formSubmitted: true }); };
+
+  renderVals() {
+    const agitacionItems = [
+      { n: '01.', text: 'Tienes un lanzamiento, promoción o servicio nuevo y no tienes dónde mandar a la gente que dice "sí, quiero más info"' },
+      { n: '02.', text: 'Tu Instagram genera curiosidad, pero no conversión — la gente ve, no actúa' },
+      { n: '03.', text: 'Mandaste a alguien a "escríbenos por WhatsApp" y lo perdiste en el camino' },
+      { n: '04.', text: 'Cotizaste un sitio web completo cuando en realidad solo necesitabas UNA página bien hecha' }
+    ];
+    const includeItems = [
+      { q: 'Diseño 100% personalizado', a: 'Nada de plantillas recicladas. Tu marca, tu tono' },
+      { q: 'Información estructurada', a: 'Que se entienda en segundos, no en párrafos' },
+      { q: 'Llamados a la acción estratégicos', a: 'Diseñados para generar clics, no solo decorar' },
+      { q: 'Formulario de contacto integrado', a: 'Los leads llegan directo a ti, sin fricción' },
+      { q: 'Adaptación completa a móvil', a: 'Porque la mayoría de tu tráfico llega desde el celular' }
+    ];
+    const steps = [
+      { n: '01', t: 'Reunión inicial', d: '30 min, sin costo — nos cuentas tu objetivo' },
+      { n: '02', t: 'Diseño y estructura', d: 'Armamos tu página con tu marca y tu mensaje' },
+      { n: '03', t: 'Revisión', d: 'Ajustamos hasta 2 rondas incluidas' },
+      { n: '04', t: 'Entrega final', d: 'Tu landing lista para recibir visitantes' }
+    ];
+    const faqData = [
+      { q: '¿$150 no es muy poco para algo tan importante?', a: 'Es justo lo contrario, es un precio pensado para que probar con nosotras no sea la decisión difícil. El valor no está en lo que cobramos, está en lo rápido que empiezas a convertir visitantes en clientes.' },
+      { q: '¿Y si no me gusta el resultado?', a: 'Incluye 2 rondas de revisión antes de la entrega final. Tú apruebas antes de que sea definitivo.' },
+      { q: '¿Sirve para mi tipo de negocio?', a: 'Si tienes algo que promocionar — un lanzamiento, una promoción, un servicio, un evento — esto es para ti. Trabajamos con cafeterías, spas, boutiques, gimnasios, agencias de viaje, freelancers, y negocios como el tuyo todos los días.' },
+      { q: '¿Y si después necesito algo más grande?', a: '¡Perfecto! Esta landing puede ser tu primer paso. Cuando estés listo para más, seguimos creciendo juntos.' }
+    ];
+    const faqs = faqData.map((f, i) => {
+      const open = this.state.openFaq === i;
+      return { ...f, toggle: () => this.toggleFaq(i), iconRotate: open ? '45deg' : '0deg', maxHeight: open ? '260px' : '0px', opacity: open ? 1 : 0 };
+    });
+    const s = this.state.heroSlide;
+    return {
+      agitacionItems, includeItems, steps, faqs,
+      vidTop: this.vidTop, vidBottom: this.vidBottom,
+      showForm: !this.state.formSubmitted,
+      formSubmitted: this.state.formSubmitted,
+      handleSubmit: this.handleSubmit,
+      slideOpacity: { headline: s === 0 ? 1 : 0, subheadline: s === 1 ? 1 : 0 },
+      dots: [0, 1].map((i) => ({ onClick: () => this.goToHeroSlide(i), bg: s === i ? '#6d0000' : 'rgba(109,0,0,.25)', width: s === i ? '26px' : '7px' }))
+    };
+  }
+}
+</script>
+</body>
+</html>
