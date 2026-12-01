@@ -23,18 +23,21 @@
     const hero = document.getElementById("hero-in");
     const s2 = document.getElementById("s2");
     if (!hero || !s2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let raf = null;
-    window.addEventListener("scroll", () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = null;
-        const vh = window.innerHeight;
-        const p = Math.min(1, Math.max(0, 1 - s2.getBoundingClientRect().top / vh));
-        hero.style.transform = "translateY(" + p * 22 + "vh) scale(" + (1 - p * 0.1) + ")";
-        hero.style.opacity = String(1 - p * 0.65);
-        hero.style.filter = "blur(" + p * 5 + "px)";
-      });
-    }, { passive: true });
+    let raf = null, last = -1;
+    const update = () => {
+      raf = null;
+      const range = Math.max(1, s2.offsetTop - 48);
+      let p = Math.min(1, Math.max(0, window.scrollY / range));
+      p = Math.round(p * 200) / 200; // evita micro-cambios
+      if (p === last) return;
+      last = p;
+      if (p === 0) { hero.style.transform = ""; hero.style.opacity = ""; return; }
+      hero.style.transform = "translate3d(0," + p * 18 + "vh,0) scale(" + (1 - p * 0.08) + ")";
+      hero.style.opacity = String(1 - p * 0.6);
+    };
+    window.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    window.addEventListener("resize", () => { last = -1; update(); });
+    update();
   }
 
   // ---- Carrusel de servicios ----
@@ -82,8 +85,15 @@
     });
     window.addEventListener("resize", measure);
     measure();
+    let visible = true;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0.2 }).observe(viewport);
+    }
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setInterval(() => { if (!paused) go(idx >= maxIdx ? 0 : idx + 1); }, 3800);
+      setInterval(() => {
+        if (paused || !visible || document.hidden) return;
+        go(idx >= maxIdx ? 0 : idx + 1);
+      }, 4200);
     }
   }
 
