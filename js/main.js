@@ -6,16 +6,31 @@
   document.documentElement.classList.add("js");
 
   // ---- Reveal on scroll ----
+  // Nota: no usamos IntersectionObserver porque los elementos con máscara (clip-path)
+  // cuentan como "no visibles" y nunca se activaban. Medimos su caja directamente.
   function initReveal() {
-    const els = Array.from(document.querySelectorAll(".reveal"));
+    let els = Array.from(document.querySelectorAll(".reveal"));
     els.forEach((el) => el.style.setProperty("--d", (el.dataset.delay || 0) + "ms"));
-    const show = (el) => el.classList.add("is-visible");
-    if (!("IntersectionObserver" in window)) { els.forEach(show); return; }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    els.forEach((el) => io.observe(el));
-    setTimeout(() => els.forEach(show), 4000);
+    let raf = null;
+    const check = () => {
+      raf = null;
+      const vh = window.innerHeight;
+      els = els.filter((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.top < vh * 0.94 && r.bottom > 0) { el.classList.add("is-visible"); return false; }
+        return true;
+      });
+      if (!els.length) {
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onScroll);
+      }
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    check();
+    setTimeout(check, 300);
+    setTimeout(() => els.forEach((el) => el.classList.add("is-visible")), 6000);
   }
 
   // ---- Hero "marea" al hacer scroll ----
