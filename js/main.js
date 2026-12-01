@@ -107,7 +107,7 @@
     setInterval(() => {
       if (paused || !visible || document.hidden) return;
       go(idx >= maxIdx ? 0 : idx + 1);
-    }, 4200);
+    }, 3200);
   }
 
   // ---- Formulario ----
