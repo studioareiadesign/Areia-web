@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // Webhook de Make para el formulario general. Pega aquí la URL cuando esté creado.
-  const MAKE_WEBHOOK_URL = "";
+  const MAKE_WEBHOOK_URL = "https://hook.us2.make.com/fiipp9nm2cbchsotrmki9bb2qu8r3buw";
 
   document.documentElement.classList.add("js");
 
