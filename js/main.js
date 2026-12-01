@@ -37,7 +37,7 @@
   function initHeroTide() {
     const hero = document.getElementById("hero-in");
     const s2 = document.getElementById("s2");
-    if (!hero || !s2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!hero || !s2) return;
     let raf = null, last = -1;
     const update = () => {
       raf = null;
@@ -104,12 +104,10 @@
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0.2 }).observe(viewport);
     }
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setInterval(() => {
-        if (paused || !visible || document.hidden) return;
-        go(idx >= maxIdx ? 0 : idx + 1);
-      }, 4200);
-    }
+    setInterval(() => {
+      if (paused || !visible || document.hidden) return;
+      go(idx >= maxIdx ? 0 : idx + 1);
+    }, 4200);
   }
 
   // ---- Formulario ----

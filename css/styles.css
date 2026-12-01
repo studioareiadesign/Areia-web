@@ -23,7 +23,6 @@ img{max-width:100%;display:block}
 .js .reveal.mask{clip-path:inset(0 0 100% 0);translate:0 40px}
 .js .reveal.fade{opacity:0;translate:0 28px}
 .reveal.is-visible{clip-path:inset(-20% -5% -20% -5%) !important;opacity:1 !important;translate:0 0 !important}
-@media (prefers-reduced-motion:reduce){.reveal{transition:none}.js .reveal.mask,.js .reveal.fade{clip-path:none;opacity:1;translate:none}*{animation:none !important}}
 
 .mark{display:block;width:15px;aspect-ratio:193/393;background:var(--wine);-webkit-mask:url(../assets/areia-logo.svg) center/contain no-repeat;mask:url(../assets/areia-logo.svg) center/contain no-repeat}
 .mark-butter{width:22px;background:var(--butter)}
